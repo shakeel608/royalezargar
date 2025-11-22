@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royale Zargar | Kashmiri Luxury</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Import Playfair Display (Serif) and Lato (Sans-Serif) */
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap');
+
+        :root {
+            --royal-crimson: #881337; /* Rose-900 */
+            --royal-blue: #1e3a8a;    /* Blue-900 */
+            --gold: #b45309;          /* Amber-700 */
+        }
+
+        /* UPDATED: Luxurious Parchment Background Gradient */
+        body {
+            font-family: 'Lato', sans-serif;
+            /* Linear Gradient: Soft Ivory to Warm Beige (Parchment Style) for visual comfort */
+            background: linear-gradient(135deg, #fdfbf7 0%, #f2ebe5 50%, #e6dfd8 100%);
+            color: #1c1917; /* Stone-900 - High contrast text */
+            background-attachment: fixed; 
+        }
+
+        /* Serif font for headers and branding */
+        h1, h2, h3, .brand-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Hero Gradient - Transparent to blend with body background */
+        .hero-gradient {
+            background: transparent;
+        }
+        
+        /* Strong accent gradient for buttons/text */
+        .accent-gradient-bg {
+            background: linear-gradient(135deg, var(--royal-blue) 0%, var(--royal-crimson) 100%);
+        }
+
+        .accent-gradient-text {
+            background: linear-gradient(135deg, var(--royal-blue) 0%, var(--royal-crimson) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Card Design: Crisp White to pop against the beige background */
+        .product-card {
+            background: #ffffff;
+            border: 1px solid #e7e5e4;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); 
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.1);
+            border-color: #d6d3d1;
+        }
+
+        /* Loader for payment simulation */
+        .loader {
+            border: 3px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 3px solid var(--royal-crimson);
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .smooth-transition {
+            transition: all 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-rose-900 selection:text-white">
+
+    <!-- Navigation (Sticky, Soft White) -->
+    <nav class="bg-[#fdfbf7]/80 backdrop-blur-md sticky top-0 z-50 border-b border-[#e6dfd8] shadow-sm">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold tracking-wider flex items-center gap-2">
+                <i class="fa-solid fa-gem text-rose-800"></i>
+                <span class="brand-font text-2xl text-stone-900">ROYALE <span class="accent-gradient-text">ZARGAR</span></span>
+            </div>
+            <div class="hidden md:flex space-x-10 text-sm uppercase tracking-widest font-bold text-stone-600">
+                <a href="#home" class="hover:text-rose-800 smooth-transition">Home</a>
+                <a href="#collection" class="hover:text-rose-800 smooth-transition">Shop</a>
+                <a href="#about" class="hover:text-rose-800 smooth-transition">Heritage</a>
+            </div>
+            <button class="relative text-stone-800 hover:text-rose-800 smooth-transition group">
+                <i class="fa-solid fa-shopping-bag text-xl"></i>
+                <span id="cart-count" class="absolute -top-2 -right-2 bg-rose-700 text-white text-[10px] font-bold rounded-full h-5 w-5 flex items-center justify-center">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero-gradient py-24 px-6 text-center relative overflow-hidden">
+        <!-- Decorative pattern blending with background -->
+        <div class="absolute inset-0 opacity-5 bg-[url('https://www.transparenttextures.com/patterns/arabesque.png')]"></div>
+
+        <div class="relative z-10 max-w-5xl mx-auto flex flex-col items-center">
+            <span class="text-stone-500 tracking-[0.3em] text-xs font-bold uppercase mb-4 border-b border-stone-400 pb-1">Est. Srinagar 1985</span>
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight text-stone-900 drop-shadow-sm">
+                Timeless <span class="accent-gradient-text italic">Elegance</span>
+            </h1>
+            <p class="text-lg md:text-xl text-stone-700 mb-10 max-w-2xl font-light leading-relaxed">
+                Hand-woven Pashmina shawls and heritage ornaments, bringing the warmth of Kashmir to your doorstep.
+            </p>
+            <div class="flex gap-4">
+                <a href="#collection" class="accent-gradient-bg text-white px-10 py-4 font-bold rounded shadow-lg hover:shadow-xl transform hover:-translate-y-1 smooth-transition text-sm tracking-wide">
+                    View Collection
+                </a>
+                <a href="#about" class="px-10 py-4 border border-stone-400 hover:border-rose-800 hover:text-rose-800 text-stone-700 font-bold rounded smooth-transition text-sm tracking-wide bg-[#fdfbf7]/50">
+                    Our Story
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow" id="collection">
+        <div class="container mx-auto px-6 py-20">
+            
+            <!-- Section Header -->
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 pb-4 border-b border-stone-300">
+                <div>
+                    <h2 class="text-4xl text-stone-900 mb-2">Curated Selection</h2>
+                    <p class="text-stone-600 italic">Authentic artifacts selected for the discerning eye.</p>
+                </div>
+                
+                <!-- Filters -->
+                <div class="flex gap-2 mt-6 md:mt-0">
+                    <!-- Filter buttons now use white background on inactive state -->
+                    <button onclick="filterProducts('all')" class="filter-btn active px-6 py-2 text-sm rounded-full border border-stone-300 hover:bg-white text-stone-600 smooth-transition bg-stone-800 text-white shadow-md">All</button>
+                    <button onclick="filterProducts('shawl')" class="filter-btn px-6 py-2 text-sm rounded-full border border-stone-300 hover:bg-white text-stone-600 smooth-transition">Shawls</button>
+                    <button onclick="filterProducts('ornament')" class="filter-btn px-6 py-2 text-sm rounded-full border border-stone-300 hover:bg-white text-stone-600 smooth-transition">Ornaments</button>
+                </div>
+            </div>
+
+            <!-- Product Grid -->
+            <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Products dynamically injected here by JS -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#f2ebe5] border-t border-[#e6dfd8] py-16 text-stone-700">
+        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div class="col-span-1 md:col-span-2">
+                <h2 class="text-3xl brand-font text-stone-900 mb-4">Royale <span class="text-rose-800">Zargar</span></h2>
+                <p class="text-stone-600 max-w-sm mb-6 leading-relaxed text-sm">
+                    We are dedicated to preserving the dying art of Kashmiri craftsmanship. Every purchase supports a family of weavers in the valley.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#" class="text-stone-500 hover:text-rose-700 smooth-transition text-xl"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="text-stone-500 hover:text-blue-800 smooth-transition text-xl"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="text-stone-500 hover:text-red-600 smooth-transition text-xl"><i class="fab fa-pinterest-p"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h4 class="text-stone-900 font-bold uppercase tracking-wider mb-6 text-xs">Customer Care</h4>
+                <ul class="space-y-3 text-stone-600 text-sm">
+                    <li><a href="#" class="hover:text-rose-800 smooth-transition">Shipping & Delivery</a></li>
+                    <li><a href="#" class="hover:text-rose-800 smooth-transition">Returns Policy</a></li>
+                    <li><a href="#" class="hover:text-rose-800 smooth-transition">Jewelry Care</a></li>
+                    <li><a href="#" class="hover:text-rose-800 smooth-transition">Track Order</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-stone-900 font-bold uppercase tracking-wider mb-6 text-xs">Secure Payment</h4>
+                <p class="text-stone-600 text-sm mb-4">Transactions processed via Swiss UBS Banking.</p>
+                <div class="flex items-center gap-3 text-stone-500">
+                    <i class="fa-brands fa-cc-visa text-2xl"></i>
+                    <i class="fa-brands fa-cc-mastercard text-2xl"></i>
+                    <i class="fa-solid fa-building-columns text-xl hover:text-red-600 smooth-transition" title="UBS"></i>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-12 pt-8 border-t border-[#e6dfd8] text-stone-500 text-xs">
+            © 2023 Royale Zargar. Designed with elegance.
+        </div>
+    </footer>
+
+    <!-- Order Modal (First step of checkout) -->
+    <div id="order-modal" class="fixed inset-0 bg-stone-900/40 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl max-w-lg w-full shadow-2xl relative overflow-hidden">
+            <!-- Modal Header -->
+            <div class="p-6 bg-[#fdfbf7] border-b border-stone-200 flex justify-between items-center">
+                <div>
+                    <h3 class="text-xl font-bold text-stone-900 font-serif">Checkout</h3>
+                </div>
+                <button onclick="closeModal('order-modal')" class="text-stone-400 hover:text-rose-600 transition">
+                    <i class="fa-solid fa-times text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Form -->
+            <form id="checkout-form" class="p-8 space-y-5" onsubmit="handleCheckout(event)">
+                
+                <div class="flex items-center gap-4 bg-[#fdfbf7] p-4 rounded-lg border border-stone-200">
+                    <div class="h-12 w-12 bg-white rounded flex items-center justify-center text-rose-800 border border-stone-200 shadow-sm">
+                        <i class="fa-solid fa-gift text-xl"></i>
+                    </div>
+                    <div class="flex-grow">
+                        <div id="modal-product-name" class="text-stone-900 font-bold">Product Name</div>
+                        <div class="text-xs text-stone-500">Authentic Kashmiri Craft</div>
+                    </div>
+                    <span id="modal-product-price" class="font-bold text-rose-800 text-lg"></span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs uppercase text-stone-500 font-bold mb-2">First Name</label>
+                        <input type="text" id="customer-name" required class="w-full bg-white border border-stone-300 rounded p-3 text-stone-800 focus:border-rose-800 focus:ring-1 focus:ring-rose-800 outline-none transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase text-stone-500 font-bold mb-2">Email</label>
+                        <input type="email" id="customer-email" required class="w-full bg-white border border-stone-300 rounded p-3 text-stone-800 focus:border-rose-800 focus:ring-1 focus:ring-rose-800 outline-none transition">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs uppercase text-stone-500 font-bold mb-2">Shipping Address</label>
+                    <textarea required class="w-full bg-white border border-stone-300 rounded p-3 text-stone-800 focus:border-rose-800 focus:ring-1 focus:ring-rose-800 outline-none transition" rows="2"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs uppercase text-stone-500 font-bold mb-3">Payment Method</label>
+                    <div class="grid grid-cols-2 gap-4">
+                        <!-- UBS Option -->
+                        <label class="cursor-pointer group">
+                            <input type="radio" name="payment-method" value="ubs" class="peer hidden" checked>
+                            <div class="p-4 border border-stone-300 rounded-lg text-center peer-checked:border-rose-800 peer-checked:bg-rose-50 transition hover:bg-[#fdfbf7]">
+                                <i class="fa-solid fa-building-columns mb-2 text-xl text-stone-400 peer-checked:text-rose-800"></i>
+                                <div class="text-sm font-bold text-stone-700">UBS Bank</div>
+                                <div class="text-[10px] text-stone-400">Secure Transfer</div>
+                            </div>
+                        </label>
+                        <!-- COD Option -->
+                        <label class="cursor-pointer group">
+                            <input type="radio" name="payment-method" value="cod" class="peer hidden">
+                            <div class="p-4 border border-stone-300 rounded-lg text-center peer-checked:border-rose-800 peer-checked:bg-rose-50 transition hover:bg-[#fdfbf7]">
+                                <i class="fa-solid fa-truck mb-2 text-xl text-stone-400 peer-checked:text-rose-800"></i>
+                                <div class="text-sm font-bold text-stone-700">Cash on Delivery</div>
+                                <div class="text-[10px] text-stone-400">Pay at doorstep</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full py-4 mt-2 accent-gradient-bg text-white font-bold rounded shadow-md hover:shadow-lg transform active:scale-[0.98] transition">
+                    Complete Purchase
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- UBS Payment Gateway Simulation Modal -->
+    <div id="ubs-gateway" class="fixed inset-0 bg-[#e6dfd8] z-[60] hidden flex flex-col items-center justify-center p-4">
+        <div class="bg-white rounded shadow-2xl max-w-md w-full overflow-hidden border-t-4 border-red-600">
+            <!-- UBS Header -->
+            <div class="p-5 border-b flex justify-between items-center bg-white">
+                <div class="flex items-center gap-2">
+                    <span class="font-bold text-2xl tracking-tighter text-black">UBS</span>
+                    <div class="h-4 w-[1px] bg-gray-300 mx-1"></div>
+                    <span class="text-xs text-gray-500 font-semibold uppercase">Secure Pay</span>
+                </div>
+                <i class="fa-solid fa-lock text-gray-400"></i>
+            </div>
+
+            <div class="p-8">
+                <div class="text-center mb-8">
+                    <p class="text-gray-500 text-sm mb-1">Paying to</p>
+                    <h3 class="text-xl font-bold text-gray-800">Royale Zargar</h3>
+                    <div class="text-2xl font-bold text-blue-900 mt-2" id="ubs-amount">CHF 0.00</div>
+                </div>
+
+                <form onsubmit="processUBSPayment(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">Card Number</label>
+                        <div class="relative">
+                            <input type="text" placeholder="xxxx xxxx xxxx xxxx" class="w-full bg-gray-50 border border-gray-200 p-3 rounded text-gray-800 focus:border-red-600 outline-none transition font-mono" required>
+                            <i class="fa-brands fa-cc-visa absolute right-3 top-3 text-gray-400 text-xl"></i>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-1/2">
+                            <label class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">Expiry</label>
+                            <input type="text" placeholder="MM/YY" class="w-full bg-gray-50 border border-gray-200 p-3 rounded text-gray-800 focus:border-red-600 outline-none transition font-mono" required>
+                        </div>
+                        <div class="w-1/2">
+                            <label class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">CVC</label>
+                            <input type="password" placeholder="123" class="w-full bg-gray-50 border border-gray-200 p-3 rounded text-gray-800 focus:border-red-600 outline-none transition font-mono" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-black hover:bg-stone-800 text-white font-bold py-4 rounded mt-2 transition flex justify-center items-center gap-2">
+                        <span>Pay Now</span> <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                    <div class="text-center mt-4">
+                        <button type="button" onclick="closeModal('ubs-gateway')" class="text-gray-400 text-xs hover:text-black hover:underline">
+                            Cancel and return to store
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Message Overlay -->
+    <div id="success-overlay" class="fixed inset-0 bg-[#fdfbf7]/95 backdrop-blur z-[70] hidden flex flex-col items-center justify-center text-center p-6">
+        <div class="relative mb-8">
+            <div class="absolute inset-0 bg-green-100 blur-xl opacity-50 rounded-full"></div>
+            <div class="relative bg-white w-24 h-24 rounded-full flex items-center justify-center border border-green-100 shadow-xl">
+                <i class="fa-solid fa-check text-4xl text-green-600"></i>
+            </div>
+        </div>
+        
+        <h2 class="text-4xl font-serif text-stone-900 mb-4">Order Confirmed</h2>
+        <p class="text-stone-500 max-w-md mb-8 leading-relaxed" id="success-message">
+            Thank you. Your order has been placed successfully.
+        </p>
+        
+        <button onclick="closeModal('success-overlay')" class="px-10 py-3 accent-gradient-bg text-white font-bold rounded shadow-lg hover:-translate-y-1 transition tracking-wide uppercase text-sm">
+            Continue Shopping
+        </button>
+    </div>
+
+    <script>
+        // --- Product Data (Mock Inventory) ---
+        const products = [
+            {
+                id: 1,
+                name: "Midnight Pashmina",
+                type: "shawl",
+                price: 299,
+                desc: "A deep blue pashmina with intricate orange zari work, perfect for evening wear.",
+                image: "https://images.unsplash.com/photo-1596918901880-928424578b8a?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 2,
+                name: "Sunset Kani Shawl",
+                type: "shawl",
+                price: 550,
+                desc: "Woven with the colors of a Kashmiri sunset, featuring maple leaf motifs.",
+                image: "https://images.unsplash.com/photo-1606166187734-a451e04569e8?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 3,
+                name: "Oxidized Silver Jhumka",
+                type: "ornament",
+                price: 145,
+                desc: "Heavy oxidized silver earrings with small orange beads.",
+                image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 4,
+                name: "Gold Dejhoor",
+                type: "ornament",
+                price: 420,
+                desc: "Authentic Kashmiri gold plated ear ornament for brides.",
+                image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 5,
+                name: "Saffron Wool Shawl",
+                type: "shawl",
+                price: 195,
+                desc: "Pure wool shawl dyed in natural saffron, providing immense warmth.",
+                image: "https://images.unsplash.com/photo-1520216501740-8f9d0c83d692?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 6,
+                name: "Lapis Lazuli Necklace",
+                type: "ornament",
+                price: 280,
+                desc: "Deep blue stones set in silver, reminiscent of the starry night sky.",
+                image: "https://images.unsplash.com/photo-1602173574767-37ac01994b2a?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+            }
+        ];
+
+        let currentProduct = null;
+
+        // --- Init: Render products on page load ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts(products);
+        });
+
+        // --- Render Products ---
+        function renderProducts(items) {
+            const grid = document.getElementById('product-grid');
+            // Animate grid fading in and out on filter change
+            grid.innerHTML = items.map(product => `
+                <div class="product-card rounded-lg overflow-hidden flex flex-col h-full group">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover transition duration-700 group-hover:scale-110" onerror="this.onerror=null;this.src='https://placehold.co/800x600/b45309/ffffff?text=Image+Unavailable';">
+                        <span class="absolute top-4 left-4 bg-white/90 backdrop-blur text-stone-800 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm border border-stone-100">
+                            ${product.type}
+                        </span>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <h3 class="text-xl font-serif text-stone-900 mb-2 group-hover:text-rose-800 transition">${product.name}</h3>
+                        <p class="text-stone-600 text-sm mb-6 line-clamp-2 leading-relaxed font-light flex-grow">${product.desc}</p>
+                        <div class="flex justify-between items-center pt-4 border-t border-stone-100 mt-auto">
+                            <span class="text-2xl font-light text-stone-800">$${product.price}</span>
+                            <button onclick="openOrderModal(${product.id})" class="text-rose-800 border border-rose-200 hover:bg-rose-50 hover:border-rose-300 px-6 py-2 rounded transition text-xs font-bold uppercase tracking-widest">
+                                Order
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- Filter Logic ---
+        function filterProducts(type) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                // Reset styles
+                btn.classList.remove('bg-stone-800', 'text-white', 'shadow-md');
+                btn.classList.add('bg-transparent', 'text-stone-600');
+                
+                // Set active style
+                if((type === 'all' && btn.innerText === 'All') || 
+                   (type === 'shawl' && btn.innerText === 'Shawls') || 
+                   (type === 'ornament' && btn.innerText === 'Ornaments')) {
+                    btn.classList.remove('bg-transparent', 'text-stone-600');
+                    btn.classList.add('bg-stone-800', 'text-white', 'shadow-md');
+                }
+            });
+
+            const grid = document.getElementById('product-grid');
+            grid.style.opacity = '0';
+            setTimeout(() => {
+                if (type === 'all') renderProducts(products);
+                else renderProducts(products.filter(p => p.type === type));
+                grid.style.opacity = '1';
+            }, 300);
+        }
+
+        // --- Modal Control ---
+        function openOrderModal(id) {
+            currentProduct = products.find(p => p.id === id);
+            document.getElementById('modal-product-name').innerText = currentProduct.name;
+            document.getElementById('modal-product-price').innerText = `$${currentProduct.price}`;
+            document.getElementById('order-modal').classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        // --- Checkout & Payment Simulation ---
+        function handleCheckout(e) {
+            e.preventDefault();
+            const form = document.getElementById('checkout-form');
+            const email = document.getElementById('customer-email').value;
+            const method = form.querySelector('input[name="payment-method"]:checked').value;
+
+            closeModal('order-modal');
+
+            if (method === 'ubs') {
+                // Simulate Swiss Franc conversion (simple example)
+                document.getElementById('ubs-amount').innerText = `CHF ${(currentProduct.price * 0.9).toFixed(2)}`; 
+                document.getElementById('ubs-gateway').classList.remove('hidden');
+            } else {
+                showSuccess(email, "Cash on Delivery", true);
+            }
+        }
+
+        function processUBSPayment(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalContent = btn.innerHTML;
+            
+            // Show loading state
+            btn.innerHTML = '<div class="loader"></div>';
+            btn.disabled = true;
+
+            // Simulate network delay and processing
+            setTimeout(() => {
+                closeModal('ubs-gateway');
+                const email = document.getElementById('customer-email').value;
+                showSuccess(email, "UBS Secure Payment", false);
+                
+                // Reset button state
+                btn.innerHTML = originalContent;
+                btn.disabled = false;
+            }, 2500);
+        }
+
+        function showSuccess(email, method, isCOD) {
+            const overlay = document.getElementById('success-overlay');
+            const msgEl = document.getElementById('success-message');
+            
+            let text = `We have confirmed your order for the <span class="text-rose-800 font-bold">${currentProduct.name}</span>.<br><br>`;
+            
+            if (isCOD) {
+                text += `Please have cash ready upon delivery.<br>`;
+            } else {
+                text += `Payment verified via <span class="text-stone-900 font-bold">UBS Bank</span>.<br>`;
+            }
+
+            text += `<br><span class="text-sm text-stone-400"><i class="fa-regular fa-envelope"></i> Confirmation sent to: ${email}</span>`;
+
+            msgEl.innerHTML = text;
+            overlay.classList.remove('hidden');
+        }
+
+    </script>
+</body>
+</html>
